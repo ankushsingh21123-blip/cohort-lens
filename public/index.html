@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CohortLens: subscriber churn analysis</title>
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;color:#111}pre{background:#f4f4f4;padding:12px;overflow:auto;border-radius:6px}button,select{padding:6px 10px;margin:4px 4px 4px 0}h1{margin-bottom:0}small{color:#555}</style></head><body>
+<h1>CohortLens</h1><small>Descriptive statistics, group-bys, correlation and regression in pure Python, on a synthetic subscriber table (400 rows).</small>
+<p><button data-u="/api/summary">Summary</button><button data-u="/api/corr">Correlation with churn</button><button data-u="/api/outliers">Revenue outliers</button></p>
+<p>Group <select id="v"><option>churned</option><option>sessions</option><option>tickets</option><option>revenue</option></select> by <select id="b"><option>plan</option><option>channel</option></select> <button id="g">Run</button></p>
+<pre id="o">Pick an analysis.</pre>
+<p><small>Synthetic data: the relationships were written into the generator, so results show the pipeline, not real customers. Built with AI assistance.</small></p>
+<script>
+const o=document.getElementById('o');
+async function run(u){o.textContent='Loading...';const r=await fetch(u);o.textContent=JSON.stringify(await r.json(),null,2)}
+document.querySelectorAll('button[data-u]').forEach(b=>b.onclick=()=>run(b.dataset.u));
+document.getElementById('g').onclick=()=>run('/api/groupby?by='+b.value+'&value='+v.value);
+</script></body></html>
