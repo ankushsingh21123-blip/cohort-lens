@@ -9,3 +9,5 @@ Small data-analysis service in pure Python (standard library only): descriptive 
 - `tests/` 7 unit tests: `python -m unittest discover -s tests`
 
 The data is synthetic and the relationships were written into the generator, so the numbers show the pipeline works, not real customer behaviour. AI assistance was used while building this project.
+
+Deployed on Vercel (Python serverless API + static page).
