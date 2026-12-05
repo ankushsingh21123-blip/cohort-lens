@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/api/(summary|groupby|corr|outliers)", "destination": "/api/index?ep=$1" }
+  ]
+}
